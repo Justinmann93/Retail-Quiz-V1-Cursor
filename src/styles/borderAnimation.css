@@ -1,0 +1,228 @@
+/* Glowing Border Animation - Sci-Fi HUD Style */
+.glowing-border-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  border-radius: 1rem; /* Match the rounded-2xl of the parent */
+  overflow: hidden;
+  z-index: 1;
+}
+
+.glowing-border-bar {
+  position: absolute;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(34, 211, 238, 0.8) 20%, 
+    rgba(34, 211, 238, 1) 50%, 
+    rgba(34, 211, 238, 0.8) 80%, 
+    transparent 100%
+  );
+  box-shadow: 
+    0 0 10px rgba(34, 211, 238, 0.6),
+    0 0 20px rgba(34, 211, 238, 0.4),
+    0 0 30px rgba(34, 211, 238, 0.2);
+  opacity: 0;
+}
+
+/* Top border bar */
+.glowing-border-top {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1.2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(34, 211, 238, 0.8) 20%, 
+    rgba(34, 211, 238, 1) 50%, 
+    rgba(34, 211, 238, 0.8) 80%, 
+    transparent 100%
+  );
+  animation: traceTop 28s ease-in-out infinite;
+}
+
+/* Right border bar */
+.glowing-border-right {
+  top: 0;
+  right: 0;
+  width: 1.2px;
+  height: 100%;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(34, 211, 238, 0.8) 20%, 
+    rgba(34, 211, 238, 1) 50%, 
+    rgba(34, 211, 238, 0.8) 80%, 
+    transparent 100%
+  );
+  animation: traceRight 28s ease-in-out infinite;
+  animation-delay: 14s;
+}
+
+/* Bottom border bar */
+.glowing-border-bottom {
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 1.2px;
+  background: linear-gradient(-90deg, 
+    transparent 0%, 
+    rgba(34, 211, 238, 0.8) 20%, 
+    rgba(34, 211, 238, 1) 50%, 
+    rgba(34, 211, 238, 0.8) 80%, 
+    transparent 100%
+  );
+  animation: traceBottom 28s ease-in-out infinite;
+  animation-delay: 7s;
+}
+
+/* Left border bar */
+.glowing-border-left {
+  bottom: 0;
+  left: 0;
+  width: 1.2px;
+  height: 100%;
+  background: linear-gradient(-180deg, 
+    transparent 0%, 
+    rgba(34, 211, 238, 0.8) 20%, 
+    rgba(34, 211, 238, 1) 50%, 
+    rgba(34, 211, 238, 0.8) 80%, 
+    transparent 100%
+  );
+  animation: traceLeft 28s ease-in-out infinite;
+  animation-delay: 21s;
+}
+
+/* Animation keyframes */
+@keyframes traceTop {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  1% {
+    opacity: 1;
+  }
+  7% {
+    opacity: 1;
+    transform: translateX(0%);
+  }
+  13% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+  14.3% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes traceRight {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  1% {
+    opacity: 1;
+  }
+  7% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+  13% {
+    opacity: 1;
+    transform: translateY(100%);
+  }
+  14.3% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes traceBottom {
+  0% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  1% {
+    opacity: 1;
+  }
+  7% {
+    opacity: 1;
+    transform: translateX(0%);
+  }
+  13% {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+  14.3% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes traceLeft {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  1% {
+    opacity: 1;
+  }
+  7% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+  13% {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+  14.3% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+/* Pulse effect for enhanced sci-fi feel */
+.glowing-border-container::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  background: linear-gradient(45deg, 
+    rgba(34, 211, 238, 0.1), 
+    rgba(34, 211, 238, 0.05), 
+    rgba(34, 211, 238, 0.1)
+  );
+  border-radius: 1rem;
+  opacity: 0;
+  animation: borderPulse 28s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes borderPulse {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
